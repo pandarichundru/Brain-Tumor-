@@ -1,105 +1,92 @@
-# Brain Tumor Classification using Deep Learning
+<div align="center">
 
-## 📌 Project Overview
-This project focuses on developing a deep learning-based system to classify brain MRI images into four categories:
-- **Glioma Tumor**
-- **Meningioma Tumor**
-- **Pituitary Tumor**
-- **No Tumor**
+<img src="art/banner.svg" alt="Three models look at a brain scan. The simplest one sees the most." width="100%">
 
-Leveraging **Convolutional Neural Networks (CNNs)** and **Transfer Learning (EfficientNetB0)**, the project compares how well three models tell these categories apart.
+### I expected the famous model to win. *It didn't.*
 
----
+Glioma, meningioma, pituitary tumour, or nothing at all?<br>
+Three models, four possible answers, and 394 scans none of them had seen.
 
-## 📂 Dataset
-- **Source:** [Kaggle - Brain Tumor Classification (MRI)](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri)
-- **Categories:**
-  - `glioma_tumor`
-  - `meningioma_tumor`
-  - `pituitary_tumor`
-  - `no_tumor`
-- **Preprocessing:**
-  - Image resizing to `48x48`
-  - Normalization
-  - Label encoding
+![Python](https://img.shields.io/badge/Python-TensorFlow%20%2B%20scikit--learn-28434c)
+![Test scans](https://img.shields.io/badge/test%20scans-394-7df0e0)
+![License: MIT](https://img.shields.io/badge/license-MIT-a9d3dc)
 
----
+</div>
 
-## 🧠 Models Implemented
-1. **Multilayer Perceptron (MLPClassifier)** - Scikit-learn baseline model.
-2. **EfficientNetB0** - Transfer learning using Keras' pretrained model.
-3. **Custom CNN** - Built from scratch using TensorFlow/Keras.
+<br>
 
-Each model is evaluated on:
-- Accuracy
-- Confusion Matrix
-- Loss & Accuracy Curves
+<img src="art/slice-1.svg" alt="The verdict: 394 scans none of them had seen" width="100%">
 
----
+<img src="art/verdict.svg" alt="Confusion matrices for the three models. MLP 72.8 percent right, EfficientNetB0 65.0 percent, custom CNN 42.4 percent." width="100%">
 
-## 🛠️ Tech Stack
-- **Language:** Python
-- **Libraries:**
-  - `TensorFlow`, `Keras`
-  - `OpenCV`, `Matplotlib`, `NumPy`, `Pandas`
-  - `Scikit-learn`
-- **Platform:** Google Colab (with GPU support)
+| Model | Right | Accuracy |
+|---|---|---|
+| **MLPClassifier** | 287 of 394 | **72.8%** |
+| **EfficientNetB0** | 256 of 394 | **65.0%** |
+| **Custom CNN** | 167 of 394 | **42.4%** |
 
----
+<sub>Calculated from Figures 4, 5 and 7 of the <a href="brain-tumour-report.pdf">project report</a>.</sub>
 
-## 🚀 How to Run
+**What the picture shows.** All three struggle most with glioma, and often call it "no tumour". That is the most dangerous mistake on the board, and overall accuracy hides it.
 
-### Setup:
-```bash
-git clone https://github.com/pandarichundru/Brain-Tumor-.git
-cd Brain-Tumor-
+**Why the famous one lost.** EfficientNetB0 learned its training scans almost perfectly while its validation accuracy stayed low. It memorised instead of learning. Bigger is not the same as better.
+
+<br>
+
+<img src="art/slice-2.svg" alt="The contestants: one question, three brains" width="100%">
+
+```mermaid
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#1d3a42", "primaryTextColor": "#f2fbfc", "primaryBorderColor": "#7df0e0", "lineColor": "#5bb9ae"}}}%%
+flowchart LR
+    M([MRI scan]) --> P([48 x 48 pixels, scaled])
+    P --> A([MLP: one hidden layer]) --> V([Glioma, meningioma, pituitary or none])
+    P --> B([EfficientNetB0: pretrained on ImageNet]) --> V
+    P --> C([Custom CNN: three convolution layers]) --> V
 ```
 
-### Dependencies:
-```bash
+<details>
+<summary><b>What I would try next</b></summary>
+<br>
+
+- Larger images: 48 x 48 throws away most of a scan
+- Class weights or more examples, so glioma stops losing
+- Early stopping and augmentation against overfitting
+- Recall for each tumour type, reported next to accuracy
+- Grad-CAM, to see where each model is looking
+
+</details>
+
+<br>
+
+<img src="art/slice-3.svg" alt="Run the scan: Colab, a GPU and patience" width="100%">
+
+```sh
+git clone https://github.com/pandarichundru/Brain-Tumor-.git
+cd Brain-Tumor-
 pip install -r requirements.txt
 ```
 
-### Train & Evaluate:
-Run `brain_tumor_2382005.py` in Google Colab. It reads the images from Google Drive at `MyDrive/Brain Tumor Classification/`, with class folders under `Training` and `Testing`. To run it locally, remove the `drive.mount` lines and change the two `load_images` paths.
+Run `brain_tumor_2382005.py` in Google Colab. It reads the [Brain Tumor Classification (MRI)](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri) images from Google Drive:
 
-The full write-up is in [the project report](brain-tumour-report.pdf).
+```text
+MyDrive/Brain Tumor Classification/
+  Training/   glioma_tumor  meningioma_tumor  no_tumor  pituitary_tumor
+  Testing/    glioma_tumor  meningioma_tumor  no_tumor  pituitary_tumor
+```
 
-> This is a student research project. Do not use it for diagnosis.
+To run it locally, remove the `drive.mount` lines and change the two `load_images` paths.
 
----
+> [!WARNING]
+> This is a student project. Do not use it for diagnosis.
 
-## 📊 Results Summary
+## With thanks
 
-| Model         | Accuracy (Test Set) |
-|---------------|---------------------|
-| MLPClassifier | 72.8% (287/394)     |
-| EfficientNetB0| 65.0% (256/394)     |
-| CNN (Custom)  | 42.4% (167/394)     |
+To my supervisor, Mr. Azhar Mahmood, and to the people who share their datasets on Kaggle. The full story is in the [report](brain-tumour-report.pdf). Code under the [MIT license](LICENSE).
 
-These figures are calculated from the confusion matrices in the [project report](brain-tumour-report.pdf) (Figures 4, 5 and 7). The MLP baseline scored highest. EfficientNetB0 overfitted: training accuracy approached 100% while validation accuracy stayed low.
+<div align="center"><br>
 
----
+*A model that is sure is not the same as a model that is right.*
 
-## 🎯 Project Goals
-- Improve diagnostic accuracy in neuro-oncology.
-- Reduce manual interpretation burden on radiologists.
-- Deliver a scalable and adaptable ML model for clinical settings.
+**[Back to my station](https://github.com/pandarichundru)**
 
----
-
-## 🔮 Future Enhancements
-- Add support for multimodal input (genomic + clinical).
-- Implement explainable AI (Grad-CAM, SHAP).
-- Deploy via a Flask web app or Streamlit for real-time inference.
-
----
-
-## 🤝 Acknowledgements
-- Supervisor: *Mr. Azhar Mahmood*
-- Dataset: [Kaggle Contributors](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri)
-
----
-
-## 📃 License
-This project is licensed under the [MIT License](LICENSE).
+</div>
