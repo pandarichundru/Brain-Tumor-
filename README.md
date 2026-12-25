@@ -7,7 +7,7 @@ This project focuses on developing a deep learning-based system to classify brai
 - **Pituitary Tumor**
 - **No Tumor**
 
-Leveraging **Convolutional Neural Networks (CNNs)** and **Transfer Learning (EfficientNetB0)**, the system assists in early and accurate brain tumor detection to support clinical diagnosis.
+Leveraging **Convolutional Neural Networks (CNNs)** and **Transfer Learning (EfficientNetB0)**, the project compares how well three models tell these categories apart.
 
 ---
 
@@ -73,11 +73,11 @@ The full write-up is in [the project report](brain-tumour-report.pdf).
 
 | Model         | Accuracy (Test Set) |
 |---------------|---------------------|
-| MLPClassifier | ~85%                |
-| EfficientNetB0| ~95%+               |
-| CNN (Custom)  | ~93%+               |
+| MLPClassifier | 72.8% (287/394)     |
+| EfficientNetB0| 65.0% (256/394)     |
+| CNN (Custom)  | 42.4% (167/394)     |
 
-EfficientNetB0 with transfer learning provided the best overall performance and generalization.
+These figures are calculated from the confusion matrices in the [project report](brain-tumour-report.pdf) (Figures 4, 5 and 7). The MLP baseline scored highest. EfficientNetB0 overfitted: training accuracy approached 100% while validation accuracy stayed low.
 
 ---
 
